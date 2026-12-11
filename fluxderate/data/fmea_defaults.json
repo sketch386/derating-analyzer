@@ -1,0 +1,377 @@
+{
+ "version": "1.0-draft",
+ "disclaimer": "Default S/O/D values are conservative suggestions tagged with a rationale; they are not derived from field data.",
+ "scales": {
+  "severity": {
+   "1": "No effect",
+   "3": "Minor, no functional impact",
+   "5": "Degraded function / performance",
+   "7": "Loss of function, recoverable",
+   "9": "Loss of mission function / safety-related",
+   "10": "Hazardous / loss of vehicle or crew (no warning)"
+  },
+  "occurrence": {
+   "1": "Very unlikely",
+   "2": "Remote",
+   "3": "Low",
+   "4": "Occasional-low",
+   "5": "Moderate",
+   "7": "High",
+   "9": "Very high",
+   "10": "Almost certain"
+  },
+  "detection": {
+   "1": "Certain detection (automatic, before effect)",
+   "3": "High (telemetry / BIT)",
+   "5": "Moderate (test / inspection)",
+   "7": "Low (indirect)",
+   "9": "Very low",
+   "10": "Cannot be detected"
+  },
+  "note": "Generic 1-10 scale in the AIAG / SAE J1739 / MIL-STD-1629A spirit. Defaults are SUGGESTIONS; edit the table or each cell to match your program's scale."
+ },
+ "class1_severity_bump": 1,
+ "safety_critical_bump": 2,
+ "overstress_occurrence_bump": {
+  "FAIL": 3,
+  "WARN": 1
+ },
+ "modes": {
+  "resistor.open": {
+   "name": "Open circuit (broken trace / lifted pin / cracked solder joint)",
+   "S": 5,
+   "O": 3,
+   "D": 5,
+   "rationale": "Open resistors are a common solder-joint / crack failure; detection assumes no dedicated BIT. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Solder-joint fatigue, crack, lifted pad, overstress"
+  },
+  "resistor.short": {
+   "name": "Short (pin-pin)",
+   "S": 4,
+   "O": 2,
+   "D": 5,
+   "rationale": "Chip resistors rarely fail short; detection depends on circuit. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Conductive contamination, dendritic growth, solder bridge"
+  },
+  "resistor.drift": {
+   "name": "Parameter drift (out of tolerance)",
+   "S": 3,
+   "O": 4,
+   "D": 6,
+   "rationale": "Slow drift is hard to detect without calibration/telemetry. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Thermal aging, moisture, sulfur contamination"
+  },
+  "capacitor.short": {
+   "name": "Short (pin-pin) - dielectric breakdown",
+   "S": 7,
+   "O": 4,
+   "D": 5,
+   "rationale": "Ceramic/tantalum shorts can collapse a rail and may heat. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Dielectric breakdown, flex crack, overvoltage, tantalum ignition"
+  },
+  "capacitor.open": {
+   "name": "Open (lost capacitance)",
+   "S": 4,
+   "O": 3,
+   "D": 6,
+   "rationale": "Loss of decoupling degrades noise margin before outright failure. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Flex crack, solder joint fatigue"
+  },
+  "capacitor.drift": {
+   "name": "Parameter drift (capacitance / ESR out of tolerance)",
+   "S": 3,
+   "O": 4,
+   "D": 6,
+   "rationale": "DC-bias and aging reduce capacitance. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "DC-bias loss, aging, temperature"
+  },
+  "inductor.open": {
+   "name": "Open winding / lifted pin",
+   "S": 6,
+   "O": 3,
+   "D": 5,
+   "rationale": "Open inductor in a power path removes the output. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Wire fatigue, solder joint"
+  },
+  "inductor.short": {
+   "name": "Shorted turns / saturation",
+   "S": 6,
+   "O": 3,
+   "D": 6,
+   "rationale": "Saturation or shorted turns cause current spikes. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Insulation breakdown, overcurrent saturation"
+  },
+  "ferrite.open": {
+   "name": "Open",
+   "S": 4,
+   "O": 3,
+   "D": 5,
+   "rationale": "Series element opening isolates the downstream net. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Crack, solder joint"
+  },
+  "ferrite.short": {
+   "name": "Short",
+   "S": 3,
+   "O": 2,
+   "D": 6,
+   "rationale": "Loses filtering. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Solder bridge"
+  },
+  "diode.short": {
+   "name": "Short (pin-pin)",
+   "S": 7,
+   "O": 4,
+   "D": 5,
+   "rationale": "Diode shorts are the dominant failure under overstress. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Overvoltage/overcurrent, thermal overstress, ESD"
+  },
+  "diode.open": {
+   "name": "Open",
+   "S": 6,
+   "O": 3,
+   "D": 5,
+   "rationale": "Open diode removes the conduction path. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Bond-wire fusing, overcurrent, solder joint"
+  },
+  "diode.drift": {
+   "name": "Parameter drift (Vf / leakage)",
+   "S": 3,
+   "O": 3,
+   "D": 6,
+   "rationale": "Leakage growth is rarely monitored. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Aging, radiation, temperature"
+  },
+  "led.open": {
+   "name": "Open",
+   "S": 3,
+   "O": 3,
+   "D": 4,
+   "rationale": "Indicator loss. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": ""
+  },
+  "led.short": {
+   "name": "Short",
+   "S": 3,
+   "O": 2,
+   "D": 4,
+   "rationale": "Indicator loss. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": ""
+  },
+  "transistor.short_ds": {
+   "name": "Short drain-source / collector-emitter",
+   "S": 8,
+   "O": 4,
+   "D": 5,
+   "rationale": "Output FET shorts feed full input voltage to the load. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Overvoltage, avalanche, ESD, SEB/SEGR (radiation)"
+  },
+  "transistor.open": {
+   "name": "Open (no conduction)",
+   "S": 6,
+   "O": 3,
+   "D": 5,
+   "rationale": "Switch stuck off. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Bond-wire fusing, solder joint"
+  },
+  "transistor.gate_short": {
+   "name": "Gate-source short / gate oxide failure",
+   "S": 7,
+   "O": 3,
+   "D": 6,
+   "rationale": "Gate oxide damage from ESD or Vgs overstress. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "ESD, Vgs overstress, SEGR"
+  },
+  "transistor.drift": {
+   "name": "Parameter drift (Vth / Rds_on)",
+   "S": 4,
+   "O": 4,
+   "D": 6,
+   "rationale": "Threshold shift under radiation/aging. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "TID, aging, temperature"
+  },
+  "transistor.thermal_runaway": {
+   "name": "Thermal runaway",
+   "S": 8,
+   "O": 3,
+   "D": 6,
+   "rationale": "Power devices in linear mode can run away. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Excess dissipation, poor heatsinking, paralleling"
+  },
+  "ic.supply_short_gnd": {
+   "name": "Supply pin shorted to ground",
+   "S": 8,
+   "O": 3,
+   "D": 4,
+   "rationale": "A supply short usually collapses the rail and is visible in telemetry. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Latch-up, internal short, overstress"
+  },
+  "ic.supply_open": {
+   "name": "Supply pin open (lost supply)",
+   "S": 7,
+   "O": 3,
+   "D": 4,
+   "rationale": "Part unpowered; signals may back-power through protection diodes. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Solder joint, lifted pin"
+  },
+  "ic.pin_open": {
+   "name": "Signal pin open (lifted pin / broken trace)",
+   "S": 5,
+   "O": 3,
+   "D": 6,
+   "rationale": "Floating inputs / lost connection. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Solder joint fatigue, broken trace"
+  },
+  "ic.pin_short": {
+   "name": "Signal pin short (pin-pin / pin-GND / pin-rail)",
+   "S": 6,
+   "O": 2,
+   "D": 6,
+   "rationale": "Shorts to rails can overstress drivers. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Solder bridge, contamination, tin whiskers"
+  },
+  "ic.drift": {
+   "name": "Parameter drift (offset / gain / threshold)",
+   "S": 4,
+   "O": 4,
+   "D": 6,
+   "rationale": "Slow drift without calibration. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "TID, aging, temperature"
+  },
+  "ic.overstress": {
+   "name": "Overstress-induced failure (derating margin exceeded)",
+   "S": 7,
+   "O": 4,
+   "D": 6,
+   "rationale": "Linked to the derating result: parts over their derated limit get a higher occurrence. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Operation beyond derated limit"
+  },
+  "regulator.stuck_low": {
+   "name": "Output stuck low / collapsed",
+   "S": 8,
+   "O": 3,
+   "D": 3,
+   "rationale": "Output loss is usually detected by under-voltage monitors. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Pass element open, feedback fault, input loss, enable fault"
+  },
+  "regulator.stuck_high": {
+   "name": "Output stuck high / overvoltage (pass element or FET short, feedback open)",
+   "S": 9,
+   "O": 3,
+   "D": 5,
+   "rationale": "Overvoltage can destroy everything on the rail. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Pass element short, high-side FET short, FB divider open"
+  },
+  "regulator.switching_failure": {
+   "name": "Switching failure (no switching / inductor or catch-diode fault)",
+   "S": 7,
+   "O": 3,
+   "D": 4,
+   "rationale": "Converter stops or runs in burst/overload. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Controller fault, inductor open, bootstrap cap failure"
+  },
+  "regulator.drift": {
+   "name": "Output voltage drift (out of tolerance)",
+   "S": 5,
+   "O": 4,
+   "D": 6,
+   "rationale": "Reference/divider drift moves the rail. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Divider resistor drift, reference drift"
+  },
+  "regulator.overcurrent": {
+   "name": "Overcurrent / current-limit foldback",
+   "S": 6,
+   "O": 3,
+   "D": 4,
+   "rationale": "Load fault or short pulls the regulator into limit. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Load short, inrush"
+  },
+  "regulator.thermal": {
+   "name": "Thermal overload / thermal runaway",
+   "S": 7,
+   "O": 3,
+   "D": 5,
+   "rationale": "Dissipation above rating. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "High Vin-Vout drop, poor thermal path"
+  },
+  "ref.drift": {
+   "name": "Reference voltage drift",
+   "S": 5,
+   "O": 4,
+   "D": 6,
+   "rationale": "Reference error flows straight into conversion accuracy. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Aging, TID, temperature"
+  },
+  "opamp.output_saturated": {
+   "name": "Output stuck at a supply rail",
+   "S": 6,
+   "O": 3,
+   "D": 5,
+   "rationale": "Saturated amplifier drives full-scale into the following stage. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Input overdrive, latch-up, internal fault"
+  },
+  "opamp.input_open": {
+   "name": "Input open / floating",
+   "S": 5,
+   "O": 3,
+   "D": 6,
+   "rationale": "Floating high-impedance input drifts to a rail. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Solder joint, broken trace"
+  },
+  "connector.pin_short": {
+   "name": "Pin short (pin-pin / pin-GND)",
+   "S": 7,
+   "O": 3,
+   "D": 5,
+   "rationale": "Bent pin / contamination / mis-mate. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Bent pin, debris, tin whisker, mis-mate"
+  },
+  "connector.pin_open": {
+   "name": "Pin open (no contact)",
+   "S": 6,
+   "O": 4,
+   "D": 6,
+   "rationale": "Intermittent contact under vibration. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Fretting, vibration, contamination, poor crimp/solder"
+  },
+  "connector.mismate": {
+   "name": "Mis-mate / reversed or offset connection",
+   "S": 8,
+   "O": 2,
+   "D": 4,
+   "rationale": "Needs keying; consequence depends on pin-out. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Missing keying, assembly error"
+  },
+  "rail.short_gnd": {
+   "name": "Rail shorted to ground",
+   "S": 8,
+   "O": 3,
+   "D": 3,
+   "rationale": "Rail collapse - detection by voltage telemetry assumed. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Capacitor short, latch-up, solder bridge"
+  },
+  "rail.overvoltage": {
+   "name": "Rail overvoltage",
+   "S": 9,
+   "O": 3,
+   "D": 5,
+   "rationale": "Overvoltage risk to every part on the net. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Regulator fault, short to higher rail"
+  },
+  "rail.undervoltage": {
+   "name": "Rail undervoltage / collapse",
+   "S": 7,
+   "O": 3,
+   "D": 4,
+   "rationale": "Brown-out of supplied parts. Suggestion only: severity depends on the system function - engineer to set.",
+   "cause": "Source fault, overload, loose connection"
+  },
+  "manual.generic": {
+   "name": "Manual failure mode",
+   "S": 5,
+   "O": 3,
+   "D": 5,
+   "rationale": "Engineer-entered mode - set S/O/D yourself.",
+   "cause": ""
+  }
+ }
+}

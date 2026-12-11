@@ -1,0 +1,14 @@
+MPN,Manufacturer,Category,Screening Level,TID krad(Si),SEL Threshold LET,SEU Data Ref,SET Data Ref,ELDRS,Approved,Approved Date,Approval Document,FFF Group,Substitutes,Notes
+TPS54331,Example Mfr A,Microcircuit,Level 1,100,60,EXAMPLE-SEU-001,,N,Y,2026-01-15,EXAMPLE-DOC-0001,GRP-BUCK-1,TPS54331-EP,EXAMPLE DATA - NOT A REAL APPROVAL
+TPS54331-EP,Example Mfr A,Microcircuit,Level 1,100,60,EXAMPLE-SEU-001,,N,Y,2026-01-15,EXAMPLE-DOC-0002,GRP-BUCK-1,TPS54331,EXAMPLE DATA - NOT A REAL APPROVAL
+ADS8866,Example Mfr A,Microcircuit,COTS,30,,,,N,Y,2026-02-01,EXAMPLE-DOC-0003,GRP-ADC-1,,EXAMPLE DATA - COTS only
+ADS8866-S,Example Mfr A,Microcircuit,Level 1,100,60,EXAMPLE-SEU-002,,N,Y,2026-02-01,EXAMPLE-DOC-0004,GRP-ADC-1,,EXAMPLE DATA - NOT A REAL APPROVAL
+REF3015AIDBZR,Example Mfr A,Microcircuit,Level 1,,,,,,Y,2026-02-10,EXAMPLE-DOC-0005,,,EXAMPLE DATA - no radiation data on file
+OPA277UA,Example Mfr B,Microcircuit,Level 1,15,60,EXAMPLE-SEU-003,,Y,Y,2026-03-01,EXAMPLE-DOC-0006,,,EXAMPLE DATA - TID below the sample requirement; ELDRS flagged
+SS34,Example Mfr B,Diode,Level 1,100,,,,,Y,2026-03-05,EXAMPLE-DOC-0007,,,EXAMPLE DATA - NOT A REAL APPROVAL
+BSS138,Example Mfr B,Transistor,Level 2,50,,,,,Y,2026-03-07,EXAMPLE-DOC-0008,,,EXAMPLE DATA - screening below Level 1
+B2B-XH-A,Example Mfr C,Connector,Level 1,,,,,,Y,2026-03-09,EXAMPLE-DOC-0009,,,EXAMPLE DATA - NOT A REAL APPROVAL
+S2B-PH-K,Example Mfr C,Connector,Level 1,,,,,,Y,2026-03-09,EXAMPLE-DOC-0010,,,EXAMPLE DATA - NOT A REAL APPROVAL
+B4B-XH-A,Example Mfr C,Connector,Level 1,,,,,,Y,2026-03-09,EXAMPLE-DOC-0011,,,EXAMPLE DATA - NOT A REAL APPROVAL
+BAD ROW WITHOUT TID,Example Mfr A,Microcircuit,Level 1,abc,,,,,Y,,,,,,EXAMPLE DATA - deliberately rejected row (TID not a number)
+BSS138-S,Example Mfr B,Transistor,Level 1,100,60,EXAMPLE-SEU-004,,N,Y,2026-03-10,EXAMPLE-DOC-0012,GRP-MOS-1,,EXAMPLE DATA - example Level 1 alternate

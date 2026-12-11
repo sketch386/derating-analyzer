@@ -1,0 +1,52 @@
+# Report: EEE parts compliance (triple-E)
+# Project: Sample: 12V bus -> buck -> 3V3 -> ADC (1V5 Vref) with +/-5V op-amp
+# Project file: sample_project/sample.derate.json
+# Tool: Flux derating analyzer v1.0.0 (local, offline)
+# Generated: 2026-12-10 21:40:43
+# Reviewer: 
+# Netlist: sample_project/sample_netlist.csv  sha256=7b9ecf4f45a513fe…
+# BOM: sample_project/sample_bom.csv  sha256=4a625dc82e3f5ceb…
+# Rail map file: sample_project/rails.yaml  sha256=c9cf3bdaa2bee8fd…
+# Derating standard: NASA EEE-INST-002 (primary, default) - class/level: Level 1 (Class 1 flight - most stringent)
+# Factor file: eee-inst-002 v2003-05 + Add.1 (factors reused from Flux Academy v3 derating tool)  sha256=5c0d2dfa18c12600…
+# Standard note: Factors pre-populated from the verified Flux Academy derating tool tables; each row cites section/table. Rows with factor=null are not sourced - [VERIFY]. Hybrid / relay / switch / wire tables beyond those listed are not included.
+# Factor overrides: none (all factors are standard defaults)
+# Ambient / thresholds: Ta=25 C; WARN when applied > 0.9 x allowable
+# Parts DB: sample_parts.sqlite; rating sources used: BOM x14, manual entry (project) x10, seed generic [VERIFY - from datasheet] x4
+# EEE profile: Class 1 flight (EEE-INST-002 Level 1 equivalent)
+# Requirements file: v1.0-draft sha256=3e22fe116245a648…
+# Waivers: 0 line(s) waived (waived is NOT compliant); 0 waiver record(s) in the project
+# Mission radiation profile: label=EXAMPLE mission (user-entered numbers), tid_req_krad=20.0, rdm=2.0, sel_let_min=37.0, seu_required=False, eldrs_reject=True
+# APL/AVL source: sample_project/apl_example/APL_EXAMPLE.csv [apl] sha256=2d2496a5f2813f68… imported 2026-12-10T21:40:43 loaded=12 rejected=1  *** EXAMPLE DATA - NOT REAL APPROVALS ***
+# APL/AVL source: sample_project/apl_example/AVL_EXAMPLE.csv [avl] sha256=2506ac6244398382… imported 2026-12-10T21:40:43 loaded=2 rejected=0  *** EXAMPLE DATA - NOT REAL APPROVALS ***
+# APL/AVL source: sample_project/apl_example/FFF_EXAMPLE.csv [fff] sha256=fbea54725a712116… imported 2026-12-10T21:40:43 loaded=6 rejected=0  *** EXAMPLE DATA - NOT REAL APPROVALS ***
+# The approved-parts database is user-curated: this result is a lookup against YOUR locally imported APL/AVL and depends on its completeness and correctness. A waived line is NOT a compliant line. This tool does not select parts.
+Line,RefDes,Qty,MPN,Manufacturer,Category,Result,On APL,Screening,Vendor (AVL),Radiation,Reasons,Alternates (suggestions),Waiver
+11,U3,1,REF3015AIDBZR,Example Mfr A,microcircuit,NON-COMPLIANT,PASS OK,PASS OK,PASS OK,FAIL NO_RADIATION_DATA,"NO_RADIATION_DATA: no radiation data: missing TID, SEL",,
+13,U2,1,ADS8866,Example Mfr A,microcircuit,NON-COMPLIANT,PASS OK,FAIL SCREENING_INSUFFICIENT,PASS OK,FAIL NO_RADIATION_DATA,"SCREENING_INSUFFICIENT: insufficient screening level: has 'COTS', requires 'Level 1'; NO_RADIATION_DATA: no radiation data: missing SEL; TID 30 krad(Si) < 20 x RDM 2 = 40",ADS8866-S,
+15,U4,1,OPA277UA,Example Mfr B,microcircuit,NON-COMPLIANT,PASS OK,PASS OK,PASS OK,FAIL TID_BELOW_REQUIREMENT,TID_BELOW_REQUIREMENT: TID 15 krad(Si) < 20 x RDM 2 = 40; ELDRS-sensitive (profile rejects without LDR data),,
+24,U5,1,SN74LVC1G17DBVR,Example Mfr C,microcircuit,NON-COMPLIANT,FAIL NOT_ON_APL,NOT-CHECKED NOT_CHECKED_UPSTREAM,FAIL MFR_NOT_APPROVED,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT_ON_APL: not on approved parts list; MFR_NOT_APPROVED: manufacturer not on approved vendor list: 'Example Mfr C',,
+27,Q1,1,BSS138,Example Mfr B,transistor,NON-COMPLIANT,PASS OK,FAIL SCREENING_INSUFFICIENT,PASS OK,PASS OK,"SCREENING_INSUFFICIENT: insufficient screening level: has 'Level 2', requires 'Level 1'",BSS138-S,
+2,C1,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+3,U1,1,TPS54331DR,Example Mfr A,microcircuit,NOT-CHECKED,NOT-CHECKED MATCH_UNCONFIRMED,NOT-CHECKED NOT_CHECKED_UPSTREAM,PASS OK,NOT-CHECKED NOT_CHECKED_UPSTREAM,"MATCH_UNCONFIRMED: only a low-confidence MPN match - needs your confirmation (candidate 'TPS54331', suffix match); NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record",TPS54331-EP,
+4,L1,1,,,inductor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+5,Cb,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+7,C2,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+8,C3,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+9,R1,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+10,R2,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+12,C4,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+14,C5,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+16,C6,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+17,C7,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+19,R3,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+20,R4,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+21,R5,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+22,R6,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+25,C8,1,,,capacitor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+26,R7,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+28,R8,1,,,resistor,NOT-CHECKED,NOT-CHECKED NO_MPN,NOT-CHECKED NOT_CHECKED_UPSTREAM,NOT-CHECKED MFR_MISSING,PASS RAD_NOT_REQUIRED,NO_MPN: no MPN in BOM line; NOT_CHECKED_UPSTREAM: cannot check - no confirmed APL record; MFR_MISSING: no manufacturer given,,
+1,J1,1,B2B-XH-A,Example Mfr B,connector,COMPLIANT,PASS OK,PASS OK,PASS OK,PASS RAD_NOT_REQUIRED,,,
+6,D1,1,SS34,Example Mfr B,diode,COMPLIANT,PASS OK,PASS OK,PASS OK,PASS OK,,,
+18,J2,1,S2B-PH-K,Example Mfr B,connector,COMPLIANT,PASS OK,PASS OK,PASS OK,PASS RAD_NOT_REQUIRED,,,
+23,J3,1,B4B-XH-A,Example Mfr B,connector,COMPLIANT,PASS OK,PASS OK,PASS OK,PASS RAD_NOT_REQUIRED,,,

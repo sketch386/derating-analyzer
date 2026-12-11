@@ -1,0 +1,11 @@
+MPN,RefDes,Status,File,Match level,Parse status,Unconfirmed parsed values
+ADS8866,U2,found,sample_project/datasheets/ADS8866.pdf,exact,parsed,3
+B2B-XH-A,J1,DATASHEET MISSING,,,,0
+B4B-XH-A,J3,DATASHEET MISSING,,,,0
+BSS138,Q1,found,sample_project/datasheets/BSS138.pdf,exact,parsed,5
+OPA277UA,U4,DATASHEET MISSING,,,,0
+REF3015AIDBZR,U3,DATASHEET MISSING,,,,0
+S2B-PH-K,J2,DATASHEET MISSING,,,,0
+SN74LVC1G17DBVR,U5,DATASHEET MISSING,,,,0
+SS34,D1,DATASHEET MISSING,,,,0
+TPS54331DR,U1,match needs confirmation,sample_project/datasheets/TPS54331.pdf,suffix,,0

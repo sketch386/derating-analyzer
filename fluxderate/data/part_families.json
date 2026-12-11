@@ -1,0 +1,14 @@
+{
+ "_comment": "Configurable part-number -> function table (first match wins). Add your own families via the project's part_families list or by editing this file. Regexes are matched case-insensitively against MPN, then Value.",
+ "families": [
+  {"kind": "load_switch", "pattern": "^(TPS22\\d|TPS2[0-9]{3}|MIC94|FPF\\d|NCP38\\d|SIP32|STMPS)", "note": "load switch / power switch: output follows input"},
+  {"kind": "ldo", "pattern": "^(LM317|LM337|LM1117|LM78\\d\\d|LM79\\d\\d|LP29\\d\\d|LP38\\d|LT30\\d\\d|LT1\\d{3}|TPS7\\w*|TLV7\\d|AMS1117|ADP7\\d|ADP1\\d{3}|MCP17\\d|MIC29|MIC5\\d{3}|NCP1[12]\\d|LDL1117|REG1117|XC62|AP2112|AP7\\d)", "note": "linear regulator"},
+  {"kind": "buck", "pattern": "^(TPS5[0-9]{4}|TPS6[2-3]\\d+|LM25\\d\\d|LM26\\d\\d|LM2576|LM2596|LMR\\d|LT8[0-9]{3}|LTC3[0-9]{3}|MP[0-9]{4}|ISL8\\d{3}|ADP2[0-9]{3}|MAX17\\d|MAX15\\d|TPS6[0-9]{4}B|RT\\d{4}|AOZ\\d+|SY8\\d+|MIC2\\d+)", "note": "step-down (buck) converter"},
+  {"kind": "boost", "pattern": "^(TPS61\\d|MT3608|LM2731|LM2733|LM2577|LT1[0-9]{3}B|SX1308)", "note": "step-up (boost) converter"},
+  {"kind": "ref", "pattern": "^(REF\\d|LM4040|LM4041|ADR\\d|LT1790|LT6657|TL431|MAX6[0-9]{3})", "note": "voltage reference"},
+  {"kind": "level_shifter", "pattern": "^(TXB|TXS|LSF|SN74AVC|SN74LVC\\w*T245|74LVC\\w*T245|74AVC|NTS0|PCA9306|GTL\\d)", "note": "level shifter = domain boundary"},
+  {"kind": "isolator", "pattern": "^(ADUM|SI86|ISO7|ISO1|ISOW|IL\\d{3}|HCPL|TLP\\d)", "note": "isolator = domain boundary"},
+  {"kind": "opamp", "pattern": "^(LM358|LM324|LM6[0-9]{3}|TL07|TL08|OPA\\d|TLV9|TLV2[0-9]{3}|AD8\\d{3}|ADA\\d|AD797|AD62\\d|MCP6[0-9]{3}|LT16\\d\\d|LTC62\\d|LMV\\d|NE553|MAX4\\d|INA\\d|AMP\\d)", "note": "op-amp / amplifier"},
+  {"kind": "adc", "pattern": "^(ADS\\d|MCP3\\d|LTC2[0-9]{3}|AD7\\d{3}|MAX11\\d|TLA2\\d|ADC\\d)", "note": "ADC"}
+ ]
+}

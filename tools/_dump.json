@@ -1,0 +1,887 @@
+{
+ "PARTS": {
+  "res_film": {
+   "name": "Resistor — film / chip (RM, RLR 100 ppm)",
+   "rows": {
+    "eee": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.6,
+      "curve": {
+       "t1": 70,
+       "t2": 118
+      },
+      "src": "EEE-INST-002 Sec. R1 Table 4 (RM / RLR 100ppm: 0.6, T1=70 °C, T2=118 °C)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. R1 Table 4 Note 2 (≤80% of max V and ≤ √(P_derated·R))"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-I: \"See derating requirements\" (style-specific curves in Ch. II)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-I"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.5,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "res_ww": {
+   "name": "Resistor — wirewound power (RWR/RER)",
+   "rows": {
+    "eee": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.6,
+      "curve": {
+       "t1": 25,
+       "t2": 160
+      },
+      "src": "EEE-INST-002 Sec. R1 Table 4 (RWR/RER: 0.6, T1=25 °C, T2=160 °C)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. R1 Table 4 Note 2"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-I"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.5,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "cap_cer": {
+   "name": "Capacitor — ceramic (MLCC)",
+   "note": "Class II (X7R/X5R) lose much of their capacitance under DC bias — check the maker’s DC-bias curve; derating voltage does not fix it.",
+   "rows": {
+    "eee": [
+     {
+      "p": "Voltage (DC + peak AC)",
+      "u": "V",
+      "f": 0.6,
+      "src": "EEE-INST-002 Sec. C2 Table 4 (CCR/CKS/CKR/CDR: 0.60, max ambient 110 °C). Note 2: for <10 Vdc use parts rated ≥100 Vdc"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-II (see Ch. II curves)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.5,
+      "src": "Common commercial practice (rule of thumb, not a standard) (≈50% for class II)"
+     }
+    ]
+   }
+  },
+  "cap_ta": {
+   "name": "Capacitor — solid tantalum (CSR/CWR)",
+   "note": "EEE-INST-002 Note 4: circuit series resistance ≥0.1 Ω/V or 1 Ω (Grade 2), ≥0.3 Ω/V or 1 Ω (Grade 1). Low-impedance rails need extra margin or a polymer part.",
+   "rows": {
+    "eee": [
+     {
+      "p": "Voltage @ ≤70 °C",
+      "u": "V",
+      "f": 0.5,
+      "src": "EEE-INST-002 Sec. C2 Table 4 (solid Ta: 0.50 @70 °C)"
+     },
+     {
+      "p": "Voltage @ 110 °C",
+      "u": "V",
+      "f": 0.3,
+      "src": "EEE-INST-002 Sec. C2 Table 4 (solid Ta: 0.30 @110 °C)"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Reverse voltage",
+      "u": "V",
+      "f": 0.02,
+      "src": "TE000-AB-GTP-010 Table I-II (CSR/CWR: 2% of max rated DC voltage)"
+     },
+     {
+      "p": "Ripple current",
+      "u": "A",
+      "f": 0.7,
+      "src": "TE000-AB-GTP-010 Table I-II (CSR/CWR: 70%)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-II (see Ch. II)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.5,
+      "src": "Common commercial practice (rule of thumb, not a standard) (MnO2 Ta ~50%; polymer Ta often 80–90% per maker)"
+     }
+    ]
+   }
+  },
+  "cap_al": {
+   "name": "Capacitor — aluminum electrolytic",
+   "note": "Life roughly doubles per 10 °C cooler (core temperature) — ripple heating matters as much as voltage.",
+   "rows": {
+    "eee": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "Not in EEE-INST-002 Sec. C2 Table 4 capacitor list — verify against your program standard"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Reverse voltage",
+      "u": "V",
+      "f": 0.02,
+      "src": "TE000-AB-GTP-010 Table I-II (MIL-C-39018 CU/CUR: 2% of max rated DC)"
+     },
+     {
+      "p": "Surge voltage",
+      "u": "V",
+      "f": 0.6,
+      "src": "TE000-AB-GTP-010 Table I-II (CU/CUR surge: 60%)"
+     },
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-II (see Ch. II)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "cap_film": {
+   "name": "Capacitor — plastic film (CRH/CHS)",
+   "rows": {
+    "eee": [
+     {
+      "p": "Voltage (DC + peak AC)",
+      "u": "V",
+      "f": 0.6,
+      "src": "EEE-INST-002 Sec. C2 Table 4 (plastic film: 0.60, max ambient 85 °C)"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-II"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Voltage",
+      "u": "V",
+      "f": 0.7,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "diode": {
+   "name": "Diode / rectifier / Schottky",
+   "rows": {
+    "eee": [
+     {
+      "p": "PIV",
+      "u": "V",
+      "f": 0.7,
+      "src": "EEE-INST-002 Sec. S1 Diode Table 4 (PIV 0.70)"
+     },
+     {
+      "p": "Forward current",
+      "u": "A",
+      "f": 0.5,
+      "src": "EEE-INST-002 Sec. S1 Diode Table 4 (0.50)"
+     },
+     {
+      "p": "Surge current",
+      "u": "A",
+      "f": 0.5,
+      "src": "EEE-INST-002 Sec. S1 Diode Table 4 (0.50)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.8,
+      "tj": 125,
+      "src": "EEE-INST-002 Sec. S1 Diode Table 4 + Note 1 (≤125 °C or Tjmax−40)"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Inverse voltage",
+      "u": "V",
+      "f": 0.65,
+      "src": "TE000-AB-GTP-010 Table I-III (diodes: 65%)"
+     },
+     {
+      "p": "Forward current",
+      "u": "A",
+      "f": 0.5,
+      "src": "TE000-AB-GTP-010 Table I-III (50%)"
+     },
+     {
+      "p": "Surge current",
+      "u": "A",
+      "f": 0.7,
+      "src": "TE000-AB-GTP-010 Table I-III (70%)"
+     },
+     {
+      "p": "Transient voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "TE000-AB-GTP-010 Table I-III (80%)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "PIV",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "PIV",
+      "u": "V",
+      "f": 0.7,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     },
+     {
+      "p": "Forward current",
+      "u": "A",
+      "f": 0.7,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "fet": {
+   "name": "Transistor — MOSFET / BJT",
+   "rows": {
+    "eee": [
+     {
+      "p": "Vds / Vce",
+      "u": "V",
+      "f": 0.75,
+      "src": "EEE-INST-002 Sec. S1 Transistor Table 4 (voltage 0.75, worst-case DC+AC+transient)"
+     },
+     {
+      "p": "Vgs (power MOSFET)",
+      "u": "V",
+      "f": 0.6,
+      "src": "EEE-INST-002 Sec. S1 Transistor Table 4 (0.60)"
+     },
+     {
+      "p": "Current",
+      "u": "A",
+      "f": 0.75,
+      "src": "EEE-INST-002 Sec. S1 Transistor Table 4 (0.75)"
+     },
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.6,
+      "src": "EEE-INST-002 Sec. S1 Transistor Table 4 (0.60)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.8,
+      "tj": 125,
+      "src": "EEE-INST-002 Sec. S1 Transistor Table 4 Note 2"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Breakdown voltage",
+      "u": "V",
+      "f": 0.7,
+      "src": "TE000-AB-GTP-010 Table I-III (transistors: 70%)"
+     },
+     {
+      "p": "Forward current (cont.)",
+      "u": "A",
+      "f": 0.7,
+      "src": "TE000-AB-GTP-010 Table I-III (70%)"
+     },
+     {
+      "p": "Forward current (surge)",
+      "u": "A",
+      "f": 0.75,
+      "src": "TE000-AB-GTP-010 Table I-III (75%)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Vds / Vce",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Vds / Vce",
+      "u": "V",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     },
+     {
+      "p": "Current",
+      "u": "A",
+      "f": 0.7,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "ic_lin": {
+   "name": "IC — linear / analog",
+   "rows": {
+    "eee": [
+     {
+      "p": "Supply voltage",
+      "u": "V",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (linear 0.8; regulators derate Vin−Vout to 0.9)"
+     },
+     {
+      "p": "Output current",
+      "u": "A",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (0.8)"
+     },
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.75,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (0.75)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.75,
+      "tj": 110,
+      "src": "EEE-INST-002 Sec. M3 Table 4 + Note 2 (≤110 °C or Tjmax−40)"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Output current (cont.)",
+      "u": "A",
+      "f": 0.7,
+      "src": "TE000-AB-GTP-010 Table I-IV (hermetic linear: 70%)"
+     },
+     {
+      "p": "Output current (surge)",
+      "u": "A",
+      "f": 0.6,
+      "src": "TE000-AB-GTP-010 Table I-IV (60%)"
+     },
+     {
+      "p": "Input signal voltage",
+      "u": "V",
+      "f": 0.75,
+      "src": "TE000-AB-GTP-010 Table I-IV (75%)"
+     },
+     {
+      "p": "Supply voltage (surge)",
+      "u": "V",
+      "f": 0.8,
+      "src": "TE000-AB-GTP-010 Table I-IV (80%)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Supply voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Supply voltage",
+      "u": "V",
+      "f": 0.9,
+      "src": "Common commercial practice (rule of thumb, not a standard) (stay within recommended operating conditions)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.85,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "ic_dig": {
+   "name": "IC — digital",
+   "rows": {
+    "eee": [
+     {
+      "p": "Supply voltage",
+      "u": "V",
+      "f": 0.9,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (digital 0.9; <5 V parts: use recommended operating conditions)"
+     },
+     {
+      "p": "Output current",
+      "u": "A",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (0.8)"
+     },
+     {
+      "p": "Power",
+      "u": "W",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (0.8)"
+     },
+     {
+      "p": "Clock frequency",
+      "u": "Hz",
+      "f": 0.8,
+      "src": "EEE-INST-002 Sec. M3 Table 4 (0.8)"
+     },
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.8,
+      "tj": 110,
+      "src": "EEE-INST-002 Sec. M3 Table 4 + Note 2"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Toggle frequency",
+      "u": "Hz",
+      "f": 0.7,
+      "src": "TE000-AB-GTP-010 Table I-IV (digital: 70%)"
+     },
+     {
+      "p": "Fanout",
+      "u": "loads",
+      "f": 0.8,
+      "src": "TE000-AB-GTP-010 Table I-IV (80%)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Supply voltage",
+      "u": "V",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Junction temp",
+      "u": "°C",
+      "f": 0.85,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "conn": {
+   "name": "Connector",
+   "rows": {
+    "eee": [
+     {
+      "p": "Operating voltage (vs DWV)",
+      "u": "V",
+      "f": 0.25,
+      "src": "EEE-INST-002 Sec. C3 Table 5: 25% of DWV, or 75% of rated working voltage, whichever is lower"
+     },
+     {
+      "p": "Contact current",
+      "u": "A",
+      "f": null,
+      "src": "EEE-INST-002 Sec. C3 Table 5: per wire-size limit in Sec. W1 Table 4A — use the Wire part type"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Pin current",
+      "u": "A",
+      "f": 0.6,
+      "src": "TE000-AB-GTP-010 Table I-V/I-VI (60%)"
+     },
+     {
+      "p": "Voltage (vs DWV)",
+      "u": "V",
+      "f": 0.25,
+      "src": "TE000-AB-GTP-010 Table I-V/I-VI (25% of DWV)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Contact current",
+      "u": "A",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Contact current",
+      "u": "A",
+      "f": 0.5,
+      "src": "Common commercial practice (rule of thumb, not a standard)"
+     }
+    ]
+   }
+  },
+  "relay": {
+   "name": "Relay / switch contacts",
+   "rows": {
+    "eee": [
+     {
+      "p": "Switch contact current (resistive, 0–85 °C)",
+      "u": "A",
+      "f": 0.75,
+      "src": "EEE-INST-002 Sec. S2 Table 4 (75% of rated resistive load; 60% above 85 °C)"
+     },
+     {
+      "p": "Relay contact current (resistive, >10 cyc/h, −20..39 °C)",
+      "u": "A",
+      "f": 0.765,
+      "src": "EEE-INST-002 Sec. R2 Table 4: Iderated = Irated×T×R×L = 0.9×0.85×1.0"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Contact current",
+      "u": "A",
+      "f": null,
+      "src": "TE000-AB-GTP-010 Table I-VII"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Contact current",
+      "u": "A",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Contact current",
+      "u": "A",
+      "f": 0.5,
+      "src": "Common commercial practice (rule of thumb, not a standard) (more for inductive/lamp loads)"
+     }
+    ]
+   }
+  },
+  "mag": {
+   "name": "Magnetics (inductor / transformer)",
+   "rows": {
+    "eee": [
+     {
+      "p": "Hot-spot temp (rated = insulation class max)",
+      "u": "°C",
+      "f": 1,
+      "minus": 20,
+      "src": "EEE-INST-002 Sec. M1 Table 4 (MIL classes: max − 20 °C, e.g. 125→105, 85→65; hot-spot = ambient + rise + 10 °C; custom parts 0.75×max)"
+     },
+     {
+      "p": "Operating voltage (vs DWV)",
+      "u": "V",
+      "f": 0.5,
+      "src": "EEE-INST-002 Sec. M1 Table 4 (50% of DWV)"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Hot-spot temp",
+      "u": "°C",
+      "f": null,
+      "src": "TE000-AB-GTP-010 (Ch. II)"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Hot-spot temp",
+      "u": "°C",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Hot-spot temp",
+      "u": "°C",
+      "f": 0.8,
+      "src": "Common commercial practice (rule of thumb, not a standard) (≥20 °C below insulation class)"
+     }
+    ]
+   }
+  },
+  "wire": {
+   "name": "Wire / cable (by AWG)",
+   "wire": true,
+   "rows": {
+    "eee": [
+     {
+      "p": "Current",
+      "u": "A",
+      "f": 1,
+      "src": "EEE-INST-002 Sec. W1 Table 4A (200 °C wire, ≤70 °C ambient, vacuum; ×0.8 for 150 °C wire, ×0.7 for 135 °C)"
+     }
+    ],
+    "nav": [
+     {
+      "p": "Current",
+      "u": "A",
+      "f": null,
+      "src": "TE000-AB-GTP-010"
+     }
+    ],
+    "aero": [
+     {
+      "p": "Current",
+      "u": "A",
+      "f": null,
+      "src": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010"
+     }
+    ],
+    "rot": [
+     {
+      "p": "Current",
+      "u": "A",
+      "f": null,
+      "src": "Use your wire maker / harness standard ampacity tables"
+     }
+    ]
+   }
+  }
+ },
+ "SRC": {
+  "eee": "NASA EEE-INST-002 (GSFC, 5/03 w/ Addendum 1)",
+  "nav": "NAVSEA TE000-AB-GTP-010 Rev 1 Chg A (28 Feb 1991), Chapter I",
+  "aero": "MIL-STD-1547B / Aerospace TOR-2006(8583)-5236 / SMC-S-010",
+  "rot": "Common commercial practice (rule of thumb, not a standard)"
+ },
+ "WIRE": {
+  "0": [
+   147,
+   75
+  ],
+  "2": [
+   108,
+   50
+  ],
+  "4": [
+   81,
+   40
+  ],
+  "6": [
+   60,
+   30
+  ],
+  "8": [
+   44,
+   23
+  ],
+  "10": [
+   33,
+   16.5
+  ],
+  "12": [
+   25,
+   11.5
+  ],
+  "14": [
+   19,
+   8.5
+  ],
+  "16": [
+   13,
+   6.5
+  ],
+  "18": [
+   9.2,
+   5
+  ],
+  "20": [
+   6.5,
+   3.7
+  ],
+  "22": [
+   4.5,
+   2.5
+  ],
+  "24": [
+   3.3,
+   2
+  ],
+  "26": [
+   2.5,
+   1.4
+  ],
+  "28": [
+   1.8,
+   1
+  ],
+  "30": [
+   1.3,
+   0.7
+  ]
+ },
+ "STANDARDS": [
+  {
+   "id": "eee",
+   "name": "NASA EEE-INST-002 (primary)"
+  },
+  {
+   "id": "nav",
+   "name": "NAVSEA TE000-AB-GTP-010"
+  },
+  {
+   "id": "aero",
+   "name": "MIL-STD-1547 / Aerospace TOR (SMC-S-010)"
+  },
+  {
+   "id": "rot",
+   "name": "Commercial rule of thumb"
+  }
+ ]
+}

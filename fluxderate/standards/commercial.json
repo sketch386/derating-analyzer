@@ -1,0 +1,290 @@
+{
+ "id": "commercial",
+ "name": "Commercial rule of thumb",
+ "document": "Common commercial practice (rule of thumb, not a standard)",
+ "version": "1",
+ "status_note": "Not a standard. Quick sanity preset only. Per-row factors are generic rules of thumb - [VERIFY] for your product.",
+ "classes": [
+  {
+   "id": "default",
+   "name": "Default"
+  }
+ ],
+ "default_class": "default",
+ "class_note": "",
+ "categories": {
+  "resistor_film": {
+   "name": "Resistor - film / chip",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.5,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "resistor_wirewound": {
+   "name": "Resistor - wirewound power",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.5,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "capacitor_ceramic": {
+   "name": "Capacitor - ceramic (MLCC)",
+   "note": "Class II (X7R/X5R) lose much of their capacitance under DC bias — check the maker’s DC-bias curve; derating voltage does not fix it.",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.5,
+     "source": "Common commercial practice (rule of thumb, not a standard) (≈50% for class II)",
+     "verify": false
+    }
+   ]
+  },
+  "capacitor_tantalum": {
+   "name": "Capacitor - solid tantalum",
+   "note": "EEE-INST-002 Note 4: circuit series resistance ≥0.1 Ω/V or 1 Ω (Grade 2), ≥0.3 Ω/V or 1 Ω (Grade 1). Low-impedance rails need extra margin or a polymer part.",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.5,
+     "source": "Common commercial practice (rule of thumb, not a standard) (MnO2 Ta ~50%; polymer Ta often 80–90% per maker)",
+     "verify": false
+    }
+   ]
+  },
+  "capacitor_aluminum": {
+   "name": "Capacitor - aluminum electrolytic",
+   "note": "Life roughly doubles per 10 °C cooler (core temperature) — ripple heating matters as much as voltage.",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "capacitor_film": {
+   "name": "Capacitor - plastic film",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.7,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "diode": {
+   "name": "Diode / rectifier / Schottky",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "PIV",
+     "unit": "V",
+     "factor": 0.7,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Forward current",
+     "unit": "A",
+     "factor": 0.7,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "transistor": {
+   "name": "Transistor - MOSFET / BJT",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Vds / Vce",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": 0.7,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "ic_linear": {
+   "name": "IC - linear / analog",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Supply voltage",
+     "unit": "V",
+     "factor": 0.9,
+     "source": "Common commercial practice (rule of thumb, not a standard) (stay within recommended operating conditions)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.85,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "ic_digital": {
+   "name": "IC - digital",
+   "note": "",
+   "factors": [
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.85,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "connector": {
+   "name": "Connector",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Contact current",
+     "unit": "A",
+     "factor": 0.5,
+     "source": "Common commercial practice (rule of thumb, not a standard)",
+     "verify": false
+    }
+   ]
+  },
+  "relay": {
+   "name": "Relay / switch contacts",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Contact current",
+     "unit": "A",
+     "factor": 0.5,
+     "source": "Common commercial practice (rule of thumb, not a standard) (more for inductive/lamp loads)",
+     "verify": false
+    }
+   ]
+  },
+  "magnetics": {
+   "name": "Magnetics (inductor / transformer / ferrite)",
+   "note": "",
+   "factors": [
+    {
+     "key": "hotspot",
+     "param": "hotspot",
+     "label": "Hot-spot temp",
+     "unit": "°C",
+     "factor": 0.8,
+     "source": "Common commercial practice (rule of thumb, not a standard) (≥20 °C below insulation class)",
+     "verify": false
+    }
+   ]
+  },
+  "wire": {
+   "name": "Wire / cable (by AWG)",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": null,
+     "source": "Use your wire maker / harness standard ampacity tables",
+     "verify": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2 @@
+Net,Components / pins,Reason,Tracer proposal (needs confirmation),Name-pattern suggestion
+VAUX,U5.5(VCC),connected to a power pin but no rail defined,,"name looks like a supply, no voltage guess - name looks like a supply (starts with V) but has no voltage number - voltage is NOT guessed; define it"

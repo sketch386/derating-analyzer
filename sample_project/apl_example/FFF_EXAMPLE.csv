@@ -1,0 +1,7 @@
+Group ID,MPN,Notes
+GRP-BUCK-1,TPS54331,EXAMPLE DATA - form/fit/function equivalent set (engineer decides)
+GRP-BUCK-1,TPS54331-EP,EXAMPLE DATA
+GRP-ADC-1,ADS8866,EXAMPLE DATA
+GRP-ADC-1,ADS8866-S,EXAMPLE DATA - flight-screened variant (example)
+GRP-MOS-1,BSS138,EXAMPLE DATA
+GRP-MOS-1,BSS138-S,EXAMPLE DATA - example Level 1 alternate

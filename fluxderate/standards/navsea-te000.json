@@ -1,0 +1,362 @@
+{
+ "id": "navsea-te000",
+ "name": "NAVSEA TE000-AB-GTP-010",
+ "document": "NAVSEA TE000-AB-GTP-010 Rev 1 Chg A (28 Feb 1991), Chapter I",
+ "version": "Rev 1 Chg A (1991)",
+ "status_note": "Reused from Flux Academy v3 derating tool; rows with factor=null say 'see Ch. II curves' and are [VERIFY] - enter from your copy.",
+ "classes": [
+  {
+   "id": "default",
+   "name": "Default"
+  }
+ ],
+ "default_class": "default",
+ "class_note": "",
+ "categories": {
+  "resistor_film": {
+   "name": "Resistor - film / chip",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-I: \"See derating requirements\" (style-specific curves in Ch. II)",
+     "verify": true
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-I",
+     "verify": true
+    }
+   ]
+  },
+  "resistor_wirewound": {
+   "name": "Resistor - wirewound power",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-I",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_ceramic": {
+   "name": "Capacitor - ceramic (MLCC)",
+   "note": "Class II (X7R/X5R) lose much of their capacitance under DC bias — check the maker’s DC-bias curve; derating voltage does not fix it.",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-II (see Ch. II curves)",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_tantalum": {
+   "name": "Capacitor - solid tantalum",
+   "note": "EEE-INST-002 Note 4: circuit series resistance ≥0.1 Ω/V or 1 Ω (Grade 2), ≥0.3 Ω/V or 1 Ω (Grade 1). Low-impedance rails need extra margin or a polymer part.",
+   "factors": [
+    {
+     "key": "reverse_voltage",
+     "param": "reverse_voltage",
+     "label": "Reverse voltage",
+     "unit": "V",
+     "factor": 0.02,
+     "source": "TE000-AB-GTP-010 Table I-II (CSR/CWR: 2% of max rated DC voltage)",
+     "verify": false
+    },
+    {
+     "key": "ripple_current",
+     "param": "ripple_current",
+     "label": "Ripple current",
+     "unit": "A",
+     "factor": 0.7,
+     "source": "TE000-AB-GTP-010 Table I-II (CSR/CWR: 70%)",
+     "verify": false
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-II (see Ch. II)",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_aluminum": {
+   "name": "Capacitor - aluminum electrolytic",
+   "note": "Life roughly doubles per 10 °C cooler (core temperature) — ripple heating matters as much as voltage.",
+   "factors": [
+    {
+     "key": "reverse_voltage",
+     "param": "reverse_voltage",
+     "label": "Reverse voltage",
+     "unit": "V",
+     "factor": 0.02,
+     "source": "TE000-AB-GTP-010 Table I-II (MIL-C-39018 CU/CUR: 2% of max rated DC)",
+     "verify": false
+    },
+    {
+     "key": "surge_voltage",
+     "param": "surge_voltage",
+     "label": "Surge voltage",
+     "unit": "V",
+     "factor": 0.6,
+     "source": "TE000-AB-GTP-010 Table I-II (CU/CUR surge: 60%)",
+     "verify": false
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-II (see Ch. II)",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_film": {
+   "name": "Capacitor - plastic film",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-II",
+     "verify": true
+    }
+   ]
+  },
+  "diode": {
+   "name": "Diode / rectifier / Schottky",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Inverse voltage",
+     "unit": "V",
+     "factor": 0.65,
+     "source": "TE000-AB-GTP-010 Table I-III (diodes: 65%)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Forward current",
+     "unit": "A",
+     "factor": 0.5,
+     "source": "TE000-AB-GTP-010 Table I-III (50%)",
+     "verify": false
+    },
+    {
+     "key": "surge_current",
+     "param": "surge_current",
+     "label": "Surge current",
+     "unit": "A",
+     "factor": 0.7,
+     "source": "TE000-AB-GTP-010 Table I-III (70%)",
+     "verify": false
+    },
+    {
+     "key": "surge_voltage",
+     "param": "surge_voltage",
+     "label": "Transient voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "TE000-AB-GTP-010 Table I-III (80%)",
+     "verify": false
+    }
+   ]
+  },
+  "transistor": {
+   "name": "Transistor - MOSFET / BJT",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Breakdown voltage",
+     "unit": "V",
+     "factor": 0.7,
+     "source": "TE000-AB-GTP-010 Table I-III (transistors: 70%)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Forward current (cont.)",
+     "unit": "A",
+     "factor": 0.7,
+     "source": "TE000-AB-GTP-010 Table I-III (70%)",
+     "verify": false
+    },
+    {
+     "key": "surge_current",
+     "param": "surge_current",
+     "label": "Forward current (surge)",
+     "unit": "A",
+     "factor": 0.75,
+     "source": "TE000-AB-GTP-010 Table I-III (75%)",
+     "verify": false
+    }
+   ]
+  },
+  "ic_linear": {
+   "name": "IC - linear / analog",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Output current (cont.)",
+     "unit": "A",
+     "factor": 0.7,
+     "source": "TE000-AB-GTP-010 Table I-IV (hermetic linear: 70%)",
+     "verify": false
+    },
+    {
+     "key": "surge_current",
+     "param": "surge_current",
+     "label": "Output current (surge)",
+     "unit": "A",
+     "factor": 0.6,
+     "source": "TE000-AB-GTP-010 Table I-IV (60%)",
+     "verify": false
+    },
+    {
+     "key": "input_voltage",
+     "param": "input_voltage",
+     "label": "Input signal voltage",
+     "unit": "V",
+     "factor": 0.75,
+     "source": "TE000-AB-GTP-010 Table I-IV (75%)",
+     "verify": false
+    },
+    {
+     "key": "surge_voltage",
+     "param": "surge_voltage",
+     "label": "Supply voltage (surge)",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "TE000-AB-GTP-010 Table I-IV (80%)",
+     "verify": false
+    }
+   ]
+  },
+  "ic_digital": {
+   "name": "IC - digital",
+   "note": "",
+   "factors": [
+    {
+     "key": "other",
+     "param": "other",
+     "label": "Toggle frequency",
+     "unit": "Hz",
+     "factor": 0.7,
+     "source": "TE000-AB-GTP-010 Table I-IV (digital: 70%)",
+     "verify": false
+    },
+    {
+     "key": "other_2",
+     "param": "other",
+     "label": "Fanout",
+     "unit": "loads",
+     "factor": 0.8,
+     "source": "TE000-AB-GTP-010 Table I-IV (80%)",
+     "verify": false
+    }
+   ]
+  },
+  "connector": {
+   "name": "Connector",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Pin current",
+     "unit": "A",
+     "factor": 0.6,
+     "source": "TE000-AB-GTP-010 Table I-V/I-VI (60%)",
+     "verify": false
+    },
+    {
+     "key": "voltage_dwv",
+     "param": "voltage_dwv",
+     "label": "Voltage (vs DWV)",
+     "unit": "V",
+     "factor": 0.25,
+     "source": "TE000-AB-GTP-010 Table I-V/I-VI (25% of DWV)",
+     "verify": false
+    }
+   ]
+  },
+  "relay": {
+   "name": "Relay / switch contacts",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Contact current",
+     "unit": "A",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 Table I-VII",
+     "verify": true
+    }
+   ]
+  },
+  "magnetics": {
+   "name": "Magnetics (inductor / transformer / ferrite)",
+   "note": "",
+   "factors": [
+    {
+     "key": "hotspot",
+     "param": "hotspot",
+     "label": "Hot-spot temp",
+     "unit": "°C",
+     "factor": null,
+     "source": "TE000-AB-GTP-010 (Ch. II)",
+     "verify": true
+    }
+   ]
+  },
+  "wire": {
+   "name": "Wire / cable (by AWG)",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": null,
+     "source": "TE000-AB-GTP-010",
+     "verify": true
+    }
+   ]
+  }
+ }
+}

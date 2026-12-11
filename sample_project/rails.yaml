@@ -1,0 +1,19 @@
+# Rail definitions for the sample project. Net name -> voltage (V).
+# NOTE: '3V3' and '1V5' are deliberately NOT here - they are regulator/reference outputs the tracer
+# proposes and the engineer confirms. 'VAUX' is deliberately unmapped (shows up in the Unmapped panel).
+rails:
+  - net: Vbus_in
+    voltage: 12.0
+    domain: BUS_12V
+    min: 10.0
+    max: 14.0
+    notes: Spacecraft-style input bus (sample number)
+  - net: +5V
+    voltage: 5.0
+    domain: P5V
+  - net: -5V
+    voltage: -5.0
+    domain: N5V
+  - net: GND
+    voltage: 0
+    domain: GND

@@ -1,0 +1,11 @@
+mpn,manufacturer,category,description,param,value,unit,source,note
+GENERIC:RES_0402,,resistor,Generic chip resistor 0402 (typical thick-film class values),P_rated,0.0625,W,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_0402,,resistor,Generic chip resistor 0402 (typical thick-film class values),V_rated,50,V,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_0603,,resistor,Generic chip resistor 0603 (typical thick-film class values),P_rated,0.1,W,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_0603,,resistor,Generic chip resistor 0603 (typical thick-film class values),V_rated,75,V,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_0805,,resistor,Generic chip resistor 0805 (typical thick-film class values),P_rated,0.125,W,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_0805,,resistor,Generic chip resistor 0805 (typical thick-film class values),V_rated,150,V,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_1206,,resistor,Generic chip resistor 1206 (typical thick-film class values),P_rated,0.25,W,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_1206,,resistor,Generic chip resistor 1206 (typical thick-film class values),V_rated,200,V,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_2512,,resistor,Generic chip resistor 2512 (typical thick-film class values),P_rated,1.0,W,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part
+GENERIC:RES_2512,,resistor,Generic chip resistor 2512 (typical thick-film class values),V_rated,200,V,seed_generic,[VERIFY - from datasheet] typical class value; confirm vs your actual part

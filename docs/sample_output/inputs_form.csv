@@ -1,0 +1,19 @@
+Category,Target,Parts,Field,Label,Unit,Value,Status,Required,Reason,Datasheet
+Power Rails,VAUX,"C8,U5",rail_voltage,Rail voltage of net 'VAUX',V,,needed,yes,"connected to a power pin but no rail defined; suggestion: name looks like a supply, no voltage guess - name looks like a supply (starts with V) but has no voltage number - voltage is NOT guessed; define it",
+Power Rails,+5V,,rail_voltage,Rail voltage of net '+5V',V,5.0,ok,no,defined: rail '+5V' P5V,
+Power Rails,-5V,,rail_voltage,Rail voltage of net '-5V',V,-5.0,ok,no,defined: rail '-5V' N5V,
+Power Rails,1V5,,rail_voltage,Rail voltage of net '1V5',V,1.5,ok,no,defined: rail '1V5' 1V5,
+Power Rails,3V3,,rail_voltage,Rail voltage of net '3V3',V,3.328,ok,no,defined: rail '3V3' 3V3,
+Power Rails,Vbus_in,,rail_voltage,Rail voltage of net 'Vbus_in',V,14.0,ok,no,defined: rail 'Vbus_in' BUS_12V,
+External Interfaces,SENS_IN,J2,net_min,Expected min voltage on external net 'SENS_IN' (connector J2),V,,needed,yes,external interface - voltage unknown (no downstream active component visible to infer it),
+External Interfaces,SENS_IN,J2,net_max,Expected max voltage on external net 'SENS_IN' (connector J2),V,,needed,yes,external interface - voltage unknown (no downstream active component visible to infer it),
+External Interfaces,SPI_CLK,J3,net_info,External net 'SPI_CLK' (connector J3),V,3.328,ok,no,range 0..3.328 V inferred from U2 supply 3V3 (3.328 V) - enter real external limits if wider,
+External Interfaces,SPI_CS,J3,net_info,External net 'SPI_CS' (connector J3),V,3.328,ok,no,range 0..3.328 V inferred from U2 supply 3V3 (3.328 V) (via series trace through 2 net(s)) - enter real external limits if wider,
+Analog Signal Bounds,ADC_IN,U2,net_info,Signal range of net 'ADC_IN',V,5.0,ok,no,inferred -5..5 V (U4 supply +5V (5 V) / neg -5 V (via series trace through 3 net(s))),
+Analog Signal Bounds,AMP_N,U4,net_info,Signal range of net 'AMP_N',V,5.0,ok,no,inferred -5..5 V (U4 supply +5V (5 V) / neg -5 V (via series trace through 3 net(s))),
+Component Absolute Maximums,BSS138,Q1,Vgs_max,BSS138 Vgs_max,V,20.0,confirm,yes,"parsed from datasheet p.1: ""Gate-source voltage VGS VGS -20 20 V"" [VERIFY - parsed from datasheet]",found-unconfirmed
+Component Absolute Maximums,OPA277UA,U4,Vcm_max,OPA277UA - Vcm_max (Input common-mode range max (relative to ground)),V,,needed,yes,"needed for input common-mode range; datasheet missing - add the PDF to the datasheet folder and Rescan, or enter manually",missing
+Component Absolute Maximums,OPA277UA,U4,Vcm_min,OPA277UA - Vcm_min (Input common-mode range min (relative to ground)),V,,needed,yes,"needed for input common-mode range; datasheet missing - add the PDF to the datasheet folder and Rescan, or enter manually",missing
+Component Absolute Maximums,REF3015AIDBZR,U3,Vcc_max,REF3015AIDBZR - Vcc_max (Supply voltage abs max),V,,needed,yes,"needed for supply voltage; datasheet missing - add the PDF to the datasheet folder and Rescan, or enter manually",missing
+Component Absolute Maximums,TPS54331DR,U1,Vcc_max,TPS54331DR - Vcc_max (Supply voltage abs max),V,,needed,yes,needed for supply voltage; datasheet file match for 'TPS54331DR' is low confidence (sample_project/datasheets/TPS54331.pdf) - confirm the match,needs-match-confirmation
+Component Absolute Maximums,TPS54331DR,U1,Vin_abs,TPS54331DR - Vin_abs (Input / signal pin voltage abs max),V,,needed,yes,needed for input-pin voltage; datasheet file match for 'TPS54331DR' is low confidence (sample_project/datasheets/TPS54331.pdf) - confirm the match,needs-match-confirmation

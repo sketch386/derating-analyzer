@@ -1,0 +1,452 @@
+{
+ "id": "eee-inst-002",
+ "name": "NASA EEE-INST-002 (primary, default)",
+ "document": "NASA/TP-2003-212242 EEE-INST-002, Instructions for EEE Parts Selection, Screening, Qualification, and Derating (GSFC, 5/03 w/ Addendum 1)",
+ "version": "2003-05 + Add.1 (factors reused from Flux Academy v3 derating tool)",
+ "status_note": "Factors pre-populated from the verified Flux Academy derating tool tables; each row cites section/table. Rows with factor=null are not sourced - [VERIFY]. Hybrid / relay / switch / wire tables beyond those listed are not included.",
+ "classes": [
+  {
+   "id": "level1",
+   "name": "Level 1 (Class 1 flight - most stringent)"
+  },
+  {
+   "id": "level2",
+   "name": "Level 2"
+  },
+  {
+   "id": "level3",
+   "name": "Level 3"
+  }
+ ],
+ "default_class": "level1",
+ "class_note": "EEE-INST-002 derating tables are applied here as a single factor set for all part Levels. Level-specific differences (if any) are NOT populated - [VERIFY] against your copy and use overrides / by_class entries.",
+ "categories": {
+  "resistor_film": {
+   "name": "Resistor - film / chip",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.6,
+     "source": "EEE-INST-002 Sec. R1 Table 4 (RM / RLR 100ppm: 0.6, T1=70 °C, T2=118 °C)",
+     "verify": false,
+     "curve": {
+      "t1": 70,
+      "t2": 118
+     }
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. R1 Table 4 Note 2 (≤80% of max V and ≤ √(P_derated·R))",
+     "verify": false
+    }
+   ]
+  },
+  "resistor_wirewound": {
+   "name": "Resistor - wirewound power",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.6,
+     "source": "EEE-INST-002 Sec. R1 Table 4 (RWR/RER: 0.6, T1=25 °C, T2=160 °C)",
+     "verify": false,
+     "curve": {
+      "t1": 25,
+      "t2": 160
+     }
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. R1 Table 4 Note 2",
+     "verify": false
+    }
+   ]
+  },
+  "capacitor_ceramic": {
+   "name": "Capacitor - ceramic (MLCC)",
+   "note": "Class II (X7R/X5R) lose much of their capacitance under DC bias — check the maker’s DC-bias curve; derating voltage does not fix it.",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage (DC + peak AC)",
+     "unit": "V",
+     "factor": 0.6,
+     "source": "EEE-INST-002 Sec. C2 Table 4 (CCR/CKS/CKR/CDR: 0.60, max ambient 110 °C). Note 2: for <10 Vdc use parts rated ≥100 Vdc",
+     "verify": false
+    }
+   ]
+  },
+  "capacitor_tantalum": {
+   "name": "Capacitor - solid tantalum",
+   "note": "EEE-INST-002 Note 4: circuit series resistance ≥0.1 Ω/V or 1 Ω (Grade 2), ≥0.3 Ω/V or 1 Ω (Grade 1). Low-impedance rails need extra margin or a polymer part.",
+   "factors": [
+    {
+     "key": "voltage_le70",
+     "param": "voltage",
+     "label": "Voltage @ ≤70 °C",
+     "unit": "V",
+     "factor": 0.5,
+     "source": "EEE-INST-002 Sec. C2 Table 4 (solid Ta: 0.50 @70 °C)",
+     "verify": false,
+     "ta_range": [
+      -273,
+      70
+     ]
+    },
+    {
+     "key": "voltage_110",
+     "param": "voltage",
+     "label": "Voltage @ 110 °C",
+     "unit": "V",
+     "factor": 0.3,
+     "source": "EEE-INST-002 Sec. C2 Table 4 (solid Ta: 0.30 @110 °C)",
+     "verify": false,
+     "ta_range": [
+      110,
+      1000
+     ],
+     "note": "Between 70 and 110 C the engine uses the more conservative 0.30 and tags [VERIFY] (interpolation not sourced)."
+    }
+   ]
+  },
+  "capacitor_aluminum": {
+   "name": "Capacitor - aluminum electrolytic",
+   "note": "Life roughly doubles per 10 °C cooler (core temperature) — ripple heating matters as much as voltage.",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "Not in EEE-INST-002 Sec. C2 Table 4 capacitor list — verify against your program standard",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_film": {
+   "name": "Capacitor - plastic film",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage (DC + peak AC)",
+     "unit": "V",
+     "factor": 0.6,
+     "source": "EEE-INST-002 Sec. C2 Table 4 (plastic film: 0.60, max ambient 85 °C)",
+     "verify": false
+    }
+   ]
+  },
+  "diode": {
+   "name": "Diode / rectifier / Schottky",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "PIV",
+     "unit": "V",
+     "factor": 0.7,
+     "source": "EEE-INST-002 Sec. S1 Diode Table 4 (PIV 0.70)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Forward current",
+     "unit": "A",
+     "factor": 0.5,
+     "source": "EEE-INST-002 Sec. S1 Diode Table 4 (0.50)",
+     "verify": false
+    },
+    {
+     "key": "surge_current",
+     "param": "surge_current",
+     "label": "Surge current",
+     "unit": "A",
+     "factor": 0.5,
+     "source": "EEE-INST-002 Sec. S1 Diode Table 4 (0.50)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. S1 Diode Table 4 + Note 1 (≤125 °C or Tjmax−40)",
+     "verify": false,
+     "tj_cap": 125
+    }
+   ]
+  },
+  "transistor": {
+   "name": "Transistor - MOSFET / BJT",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Vds / Vce",
+     "unit": "V",
+     "factor": 0.75,
+     "source": "EEE-INST-002 Sec. S1 Transistor Table 4 (voltage 0.75, worst-case DC+AC+transient)",
+     "verify": false
+    },
+    {
+     "key": "vgs",
+     "param": "vgs",
+     "label": "Vgs (power MOSFET)",
+     "unit": "V",
+     "factor": 0.6,
+     "source": "EEE-INST-002 Sec. S1 Transistor Table 4 (0.60)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": 0.75,
+     "source": "EEE-INST-002 Sec. S1 Transistor Table 4 (0.75)",
+     "verify": false
+    },
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.6,
+     "source": "EEE-INST-002 Sec. S1 Transistor Table 4 (0.60)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. S1 Transistor Table 4 Note 2",
+     "verify": false,
+     "tj_cap": 125
+    }
+   ]
+  },
+  "ic_linear": {
+   "name": "IC - linear / analog",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Supply voltage",
+     "unit": "V",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (linear 0.8; regulators derate Vin−Vout to 0.9)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Output current",
+     "unit": "A",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (0.8)",
+     "verify": false
+    },
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.75,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (0.75)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.75,
+     "source": "EEE-INST-002 Sec. M3 Table 4 + Note 2 (≤110 °C or Tjmax−40)",
+     "verify": false,
+     "tj_cap": 110
+    }
+   ]
+  },
+  "ic_digital": {
+   "name": "IC - digital",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Supply voltage",
+     "unit": "V",
+     "factor": 0.9,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (digital 0.9; <5 V parts: use recommended operating conditions)",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Output current",
+     "unit": "A",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (0.8)",
+     "verify": false
+    },
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (0.8)",
+     "verify": false
+    },
+    {
+     "key": "other",
+     "param": "other",
+     "label": "Clock frequency",
+     "unit": "Hz",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. M3 Table 4 (0.8)",
+     "verify": false
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": 0.8,
+     "source": "EEE-INST-002 Sec. M3 Table 4 + Note 2",
+     "verify": false,
+     "tj_cap": 110
+    }
+   ]
+  },
+  "connector": {
+   "name": "Connector",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Operating voltage (vs rated working voltage)",
+     "unit": "V",
+     "factor": 0.75,
+     "source": "EEE-INST-002 Sec. C3 Table 5: 25% of DWV, or 75% of rated working voltage, whichever is lower",
+     "verify": false
+    },
+    {
+     "key": "voltage_dwv",
+     "param": "voltage_dwv",
+     "label": "Operating voltage (vs DWV)",
+     "unit": "V",
+     "factor": 0.25,
+     "source": "EEE-INST-002 Sec. C3 Table 5: 25% of DWV, or 75% of rated working voltage, whichever is lower",
+     "verify": false
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Contact current",
+     "unit": "A",
+     "factor": null,
+     "source": "EEE-INST-002 Sec. C3 Table 5: per wire-size limit in Sec. W1 Table 4A — use the Wire part type",
+     "verify": true
+    }
+   ]
+  },
+  "switch": {
+   "name": "Switch contacts",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Switch contact current (resistive, 0–85 °C)",
+     "unit": "A",
+     "factor": 0.75,
+     "source": "EEE-INST-002 Sec. S2 Table 4 (75% of rated resistive load; 60% above 85 °C)",
+     "verify": false
+    }
+   ]
+  },
+  "relay": {
+   "name": "Relay contacts",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Relay contact current (resistive, >10 cyc/h, −20..39 °C)",
+     "unit": "A",
+     "factor": 0.765,
+     "source": "EEE-INST-002 Sec. R2 Table 4: Iderated = Irated×T×R×L = 0.9×0.85×1.0",
+     "verify": false
+    }
+   ]
+  },
+  "magnetics": {
+   "name": "Magnetics (inductor / transformer / ferrite)",
+   "note": "",
+   "factors": [
+    {
+     "key": "hotspot",
+     "param": "hotspot",
+     "label": "Hot-spot temp (rated = insulation class max)",
+     "unit": "°C",
+     "factor": 1,
+     "source": "EEE-INST-002 Sec. M1 Table 4 (MIL classes: max − 20 °C, e.g. 125→105, 85→65; hot-spot = ambient + rise + 10 °C; custom parts 0.75×max)",
+     "verify": false,
+     "minus": 20
+    },
+    {
+     "key": "voltage_dwv",
+     "param": "voltage_dwv",
+     "label": "Operating voltage (vs DWV)",
+     "unit": "V",
+     "factor": 0.5,
+     "source": "EEE-INST-002 Sec. M1 Table 4 (50% of DWV)",
+     "verify": false
+    }
+   ]
+  },
+  "wire": {
+   "name": "Wire / cable (by AWG)",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": 1,
+     "source": "EEE-INST-002 Sec. W1 Table 4A (200 °C wire, ≤70 °C ambient, vacuum; ×0.8 for 150 °C wire, ×0.7 for 135 °C)",
+     "verify": false
+    }
+   ]
+  }
+ }
+}

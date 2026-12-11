@@ -1,0 +1,34 @@
+{
+ "version": "1.0-draft",
+ "document": "Editable EEE parts requirements (screening level per mission profile). Defaults are a starting point derived from the EEE-INST-002 Level 1/2/3 concept and are NOT a statement of any program's requirement - [VERIFY] against your program's parts control plan.",
+ "verify": "[VERIFY - not sourced from a specific program document; edit to match your parts control plan]",
+ "screening_aliases": {
+   "_comment": "normalised screening text -> rank (higher = more stringent). Ordering is a convention used by this tool only [VERIFY]. Add your own spellings here.",
+   "COTS": 1, "COMMERCIAL": 1, "INDUSTRIAL": 1,
+   "COTS-UPSCREENED": 2, "COTSUPSCREENED": 2, "UPSCREENED": 2, "UPSCREEN": 2,
+   "LEVEL3": 3, "L3": 3, "EEEINST002LEVEL3": 3, "EEE-INST-002LEVEL3": 3,
+   "LEVEL2": 4, "L2": 4, "EEEINST002LEVEL2": 4, "QMLQ": 4, "CLASSQ": 4, "B": 4, "JANTXV": 4, "MILPRF38535CLASSQ": 4,
+   "LEVEL1": 5, "L1": 5, "EEEINST002LEVEL1": 5, "S": 5, "QMLV": 5, "CLASSV": 5, "JANS": 5, "K": 5, "MILPRF38535CLASSV": 5
+ },
+ "rank_names": {"1": "COTS", "2": "COTS-upscreened", "3": "Level 3", "4": "Level 2", "5": "Level 1"},
+ "profiles": {
+   "class1_flight": {"name": "Class 1 flight (EEE-INST-002 Level 1 equivalent)", "default_min_rank": 5, "rad_required": true, "categories": {},
+                     "source": "EEE-INST-002 parts application Levels [VERIFY]"},
+   "class2_flight": {"name": "Class 2 (EEE-INST-002 Level 2 equivalent)", "default_min_rank": 4, "rad_required": true, "categories": {},
+                     "source": "EEE-INST-002 parts application Levels [VERIFY]"},
+   "class3": {"name": "Class 3 (EEE-INST-002 Level 3 equivalent)", "default_min_rank": 3, "rad_required": false, "categories": {},
+              "source": "EEE-INST-002 parts application Levels [VERIFY]"},
+   "commercial": {"name": "Commercial / ground (no screening requirement)", "default_min_rank": 1, "rad_required": false, "categories": {},
+                  "source": "none"}
+ },
+ "rad_required_categories": ["microcircuit", "ic", "diode", "transistor", "optocoupler", "regulator", "memory"],
+ "sel_categories": ["microcircuit"],
+ "rad_exempt_categories": ["resistor", "capacitor", "inductor", "ferrite", "connector", "fuse", "switch", "relay", "crystal", "transformer"],
+ "category_keywords": {
+   "microcircuit": ["microcircuit", "ic", "integrated", "regulator", "converter", "amplifier", "adc", "dac", "memory", "fpga", "mcu", "logic"],
+   "diode": ["diode", "led", "rectifier", "zener", "tvs"],
+   "transistor": ["transistor", "mosfet", "fet", "bjt", "jfet"],
+   "resistor": ["resistor"], "capacitor": ["capacitor", "cap"], "inductor": ["inductor", "choke", "ferrite", "bead", "magnetic"],
+   "connector": ["connector", "header", "socket", "terminal"], "relay": ["relay"], "fuse": ["fuse"], "switch": ["switch"], "crystal": ["crystal", "oscillator"]
+ }
+}

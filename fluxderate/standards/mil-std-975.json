@@ -1,0 +1,422 @@
+{
+ "id": "mil-std-975",
+ "name": "MIL-STD-975 derating guidelines (cancelled - secondary)",
+ "document": "MIL-STD-975M (NASA Standard EEE Parts List) Appendix A derating guidelines",
+ "version": "structure-only",
+ "status_note": "MIL-STD-975 was cancelled/superseded (NASA moved to EEE-INST-002 and program-specific parts lists). No factors are shipped because they could not be sourced offline: every factor is null and [VERIFY]. Type the values from your copy using the Factors panel (stored as project overrides) or edit this JSON.",
+ "classes": [
+  {
+   "id": "default",
+   "name": "Default"
+  }
+ ],
+ "default_class": "default",
+ "class_note": "",
+ "categories": {
+  "resistor_film": {
+   "name": "Resistor - film / chip",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "resistor_wirewound": {
+   "name": "Resistor - wirewound power",
+   "note": "",
+   "factors": [
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_ceramic": {
+   "name": "Capacitor - ceramic (MLCC)",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage (DC + peak AC)",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_tantalum": {
+   "name": "Capacitor - solid tantalum",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage_le70",
+     "param": "voltage",
+     "label": "Voltage @ ≤70 °C",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "voltage_110",
+     "param": "voltage",
+     "label": "Voltage @ 110 °C",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_aluminum": {
+   "name": "Capacitor - aluminum electrolytic",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "capacitor_film": {
+   "name": "Capacitor - plastic film",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Voltage (DC + peak AC)",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "diode": {
+   "name": "Diode / rectifier / Schottky",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "PIV",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Forward current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "surge_current",
+     "param": "surge_current",
+     "label": "Surge current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "transistor": {
+   "name": "Transistor - MOSFET / BJT",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Vds / Vce",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "vgs",
+     "param": "vgs",
+     "label": "Vgs (power MOSFET)",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "ic_linear": {
+   "name": "IC - linear / analog",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Supply voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Output current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "ic_digital": {
+   "name": "IC - digital",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Supply voltage",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Output current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "power",
+     "param": "power",
+     "label": "Power",
+     "unit": "W",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "other",
+     "param": "other",
+     "label": "Clock frequency",
+     "unit": "Hz",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "tj",
+     "param": "tj",
+     "label": "Junction temp",
+     "unit": "°C",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "connector": {
+   "name": "Connector",
+   "note": "",
+   "factors": [
+    {
+     "key": "voltage",
+     "param": "voltage",
+     "label": "Operating voltage (vs rated working voltage)",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "voltage_dwv",
+     "param": "voltage_dwv",
+     "label": "Operating voltage (vs DWV)",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Contact current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "switch": {
+   "name": "Switch contacts",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Switch contact current (resistive, 0–85 °C)",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "relay": {
+   "name": "Relay contacts",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Relay contact current (resistive, >10 cyc/h, −20..39 °C)",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "magnetics": {
+   "name": "Magnetics (inductor / transformer / ferrite)",
+   "note": "",
+   "factors": [
+    {
+     "key": "hotspot",
+     "param": "hotspot",
+     "label": "Hot-spot temp (rated = insulation class max)",
+     "unit": "°C",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    },
+    {
+     "key": "voltage_dwv",
+     "param": "voltage_dwv",
+     "label": "Operating voltage (vs DWV)",
+     "unit": "V",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  },
+  "wire": {
+   "name": "Wire / cable (by AWG)",
+   "note": "",
+   "factors": [
+    {
+     "key": "current",
+     "param": "current",
+     "label": "Current",
+     "unit": "A",
+     "factor": null,
+     "source": "MIL-STD-975 derating guidelines (Appendix A style) - value not sourced, enter from your copy",
+     "verify": true
+    }
+   ]
+  }
+ }
+}

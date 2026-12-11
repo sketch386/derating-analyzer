@@ -1,0 +1,11 @@
+# Required
+PySide6>=6.5
+PyYAML>=6.0
+# Optional (the app tells you clearly when one is missing)
+pdfplumber>=0.10      # datasheet abs-max extraction (best). Fallbacks: pypdf, or the pdftotext program
+pypdf>=4.0            # datasheet text fallback
+openpyxl>=3.1         # read BOM / APL .xlsx files (INPUT only - nothing is ever written to Excel)
+xlrd>=2.0             # optional: legacy .xls BOM input
+# Development only
+pytest>=7
+reportlab>=4          # only tools/make_demo_datasheets.py
