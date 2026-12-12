@@ -173,4 +173,4 @@ EEE (each check + edge cases, grouping, waivers, import report, BOM-only), GUI (
 
 ## License
 
-[MIT](LICENSE) - Copyright (c) 2026 Lorenzo Rodriguez
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
